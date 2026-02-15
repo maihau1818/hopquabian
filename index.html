@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hộp Quà Bí Ẩn - Khéc Hẹo (Tết 2026)</title>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<style>body{background:#000;color:#fff;display:flex;justify-content:center;align-items:center;height:100vh;margin:0;overflow:hidden;font-family:sans-serif; user-select: none; -webkit-user-select: none;}</style>
+</head>
+<body>
+
+<!-- KHÔNG CÓ AUDIO - FINAL VERSION -->
+
+<script>
+(function(){
+    // ============================================================
+    // 0. HỆ THỐNG PHÒNG THỦ (ANTI-HACK) - GIỮ NGUYÊN
+    // ============================================================
+    document.addEventListener("contextmenu", function(e){
+        e.preventDefault();
+        alert("Định soi code hả? Không dễ đâu cưng! 😜");
+    }, false);
+
+    document.onkeydown = function(e) {
+        if (e.keyCode == 123) return false;
+        if (e.ctrlKey && e.shiftKey && e.keyCode == 'I'.charCodeAt(0)) return false;
+        if (e.ctrlKey && e.shiftKey && e.keyCode == 'C'.charCodeAt(0)) return false;
+        if (e.ctrlKey && e.shiftKey && e.keyCode == 'J'.charCodeAt(0)) return false;
+        if (e.ctrlKey && e.keyCode == 'U'.charCodeAt(0)) return false;
+    };
+
+    setInterval(function(){
+        var _t0 = Date.now();
+        debugger; 
+        var _t1 = Date.now();
+        if(_t1 - _t0 > 100) {
+            document.body.innerHTML = "<h1 style='color:red;text-align:center;margin-top:20%'>PHÁT HIỆN HACK!<br>HỆ THỐNG ĐÃ KHÓA.</h1>";
+            throw "Hack Detected";
+        }
+    }, 500);
+
+    // ============================================================
+    // 1. CẤU HÌNH LIÊN KẾT
+    // ============================================================
+    var _API_URL = "https://sheetdb.io/api/v1/sorwp4b4i9ea9"; 
+
+    // ============================================================
+    // 2. CẤU HÌNH ẢNH MỚI (ĐÃ CẬP NHẬT THEO YÊU CẦU)
+    // ============================================================
+    var _IMGS = {
+        // Link ảnh nền mới bạn cung cấp
+        bg: "https://i.postimg.cc/5jc8b8bt/Chat-GPT-Image-04-55-41-16-thg-2-2026.png", 
+        
+        // Link ảnh hộp quà mới bạn cung cấp
+        box: "https://i.postimg.cc/MTx0j7Qb/Chat-GPT-Image-04-40-00-16-thg-2-2026.png", 
+        
+        welcome:  "https://i.postimg.cc/NfXwzdR5/chaomung.png", 
+        question: "https://i.postimg.cc/BQnm8bQY/deptraikhong.png",
+        
+        p5k: "https://lh3.googleusercontent.com/-o6z3FvP_0l4/aIbtTtnR_pI/AAAAAAADi-g/SXmDieM9BMwHe-X9DioZPIfUBcwTpr_3QCK4BGAsYHg/s0/5k-2.jpg",       
+        r5k: "https://i.postimg.cc/gjSqyy2G/5000.png", 
+        
+        p10k: "https://lh3.googleusercontent.com/-nL5S31zX-AU/aIbtTy8rfDI/AAAAAAADi-o/emH1JLvhjo4Vdg8Bmrk--tXgODJWPdRLwCK4BGAsYHg/s0/10k-2.jpg",     
+        r10k: "https://i.postimg.cc/yxbc3VLx/10000.png",
+        
+        p20k: "https://lh3.googleusercontent.com/-VNIXpYoY2c8/aIbtUSJz3HI/AAAAAAADi-w/XXodUDo-2Yc9nmgCMdGX0L-zEexPAjAfACK4BGAsYHg/s0/20k-2.jpg",     
+        r20k: "https://i.postimg.cc/sDMpdh25/20000.png", 
+        
+        p50k: "https://lh3.googleusercontent.com/-6A-7d6Qr18M/aIbtUoqD0ZI/AAAAAAADi-4/sTaDuxCOtV0t903EvaR_meSL7LAxHJiLgCK4BGAsYHg/s0/50k-2.jpg",     
+        r50k: "https://i.postimg.cc/NfFxsndK/50000.png", 
+        
+        p100k: "https://lh3.googleusercontent.com/-eWtJH87FTyo/aIb2flm48eI/AAAAAAADjAU/-wKng0lTrdoryXZ90HidJBbGMNPPmciqQCK4BGAsYHg/s0/100k-2.jpg",   
+        r100k: "https://i.postimg.cc/FzRHS36R/100000.png" 
+    };
+
+    var _gS={name:"",bank:"",account:"",wish:"",prize:0};
+
+    // ============================================================
+    // 3. CSS (GIAO DIỆN TẾT + ADMIN PANEL)
+    // ============================================================
+    var _css = `
+    @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Nunito:wght@400;700&display=swap');
+    *{box-sizing:border-box;margin:0;padding:0}
+    
+    /* BACKGROUND TẾT MỚI */
+    body {
+        font-family: 'Nunito', sans-serif;
+        background: url('${_IMGS.bg}') no-repeat center center fixed;
+        background-size: cover;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+        color: #fff;
+        position: relative;
+    }
+
+    /* Container kính mờ để nổi bật trên nền */
+    .container {
+        background: rgba(255, 255, 255, 0.95);
+        width: 95%;
+        max-width: 480px;
+        padding: 25px;
+        border-radius: 20px;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+        text-align: center;
+        color: #333;
+        z-index: 10;
+        position: relative;
+        border: 3px solid #d32f2f;
+        max-height: 95vh;
+        overflow-y: auto;
+    }
+
+    h1, h2 { font-family: 'Dancing Script', cursive; color: #d32f2f; margin-bottom: 15px; text-shadow: 1px 1px 1px rgba(0,0,0,0.1); }
+    input, textarea { width: 100%; padding: 12px; margin: 8px 0; border: 2px solid #fbc02d; border-radius: 10px; font-size: 16px; outline: none; transition: 0.3s; background: #fffbe6; }
+    input:focus, textarea:focus { border-color: #d32f2f; background: #fff; }
+    
+    .btn {
+        background: linear-gradient(to right, #d32f2f, #b71c1c);
+        color: white;
+        padding: 12px 25px;
+        border: none;
+        border-radius: 50px;
+        font-size: 18px;
+        font-weight: bold;
+        cursor: pointer;
+        margin-top: 15px;
+        box-shadow: 0 4px 10px rgba(211, 47, 47, 0.4);
+        transition: transform 0.2s, box-shadow 0.2s;
+        display: inline-block;
+        border: 2px solid #ffd700;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 15px rgba(211, 47, 47, 0.5); }
+    .btn:active { transform: scale(0.95); }
+
+    .screen { display: none; animation: slideUp 0.5s ease-out; }
+    .screen.active { display: block; }
+    @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+    .trick-container { display: flex; justify-content: center; align-items: center; gap: 40px; margin-top: 30px; position: relative; min-height: 60px; }
+    #btnNo { background: #555 !important; position: relative; transition: 0.1s; z-index: 100; border: none; }
+    
+    /* HỘP QUÀ MỚI (Chỉnh size một chút cho hợp ảnh mới) */
+    .box-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; margin-top: 20px; }
+    .gift-box {
+        width: 100px;
+        height: 100px;
+        background: transparent;
+        cursor: pointer;
+        position: relative;
+        transition: transform 0.3s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .gift-box img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        filter: drop-shadow(0 5px 5px rgba(0,0,0,0.3));
+    }
+    .gift-box:hover { transform: scale(1.15) rotate(5deg); z-index: 5; }
+    
+    .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 100; justify-content: center; align-items: center; }
+    .modal-content { background: #fff; color: #333; padding: 25px; border-radius: 15px; width: 90%; max-width: 400px; text-align: center; border: 4px solid #d32f2f; position: relative; animation: zoomIn 0.3s; }
+    @keyframes zoomIn { from { transform: scale(0.5); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    .close-btn { position: absolute; top: 5px; right: 10px; font-size: 28px; cursor: pointer; color: #999; font-weight: bold; }
+    .close-btn:hover { color: #d32f2f; }
+
+    .meme-img { display: block; width: 120px; height: 120px; object-fit: cover; border-radius: 50%; border: 4px solid #d32f2f; margin: 10px auto; box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
+    .reaction-img { display: block; width: 150px; height: auto; object-fit: contain; border-radius: 10px; margin: 10px auto; box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+    .money-display { display: block; max-width: 90%; height: auto; margin: 15px auto; border-radius: 8px; border: 2px solid #ffd700; box-shadow: 0 0 15px rgba(255, 215, 0, 0.5); animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+    @keyframes popIn { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    
+    #admin-trigger { position: absolute; bottom: 0; right: 0; width: 40px; height: 40px; opacity: 0; z-index: 9999; }
+
+    /* ADMIN PANEL STYLE */
+    #admin-panel { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #f4f4f4; z-index: 10000; overflow-y: auto; color: #333; padding: 20px; text-align: left; font-family: sans-serif; }
+    .admin-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid #d32f2f; padding-bottom: 15px; margin-bottom: 20px; background: #fff; padding: 15px; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+    
+    .data-item { 
+        background: #fff; 
+        padding: 15px; 
+        margin-bottom: 15px; 
+        border-radius: 10px; 
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1); 
+        border-left: 6px solid #d32f2f; 
+        position: relative;
+    }
+    .data-row { margin: 6px 0; font-size: 15px; word-wrap: break-word; }
+    .copy-btn {
+        background: #0288d1; color: white; border: none; padding: 4px 8px; border-radius: 4px; 
+        font-size: 12px; font-weight: bold; cursor: pointer; margin-left: 10px;
+        vertical-align: middle;
+    }
+    .copy-btn:hover { background: #01579b; }
+    .copy-btn:active { transform: scale(0.95); }
+
+    .delete-btn { background: #c62828; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; box-shadow: 0 3px 5px rgba(0,0,0,0.2); }
+    .delete-btn:hover { background: #b71c1c; }
+    .close-admin { background: #555; color: white; padding: 8px 15px; border: none; border-radius: 5px; cursor: pointer; }
+    `;
+
+    var st=document.createElement('style'); st.innerHTML=_css; document.head.appendChild(st);
+    
+    var _html = `
+    <div class="container">
+        <div id="screen-input" class="screen active">
+            <h1>🧧 Lì Xì 2026 🧧</h1>
+            <p>Điền thông tin nhận lộc đầu năm nào!</p>
+            <input type="text" id="userName" placeholder="Họ và tên người đẹp">
+            <input type="text" id="bankName" placeholder="Tên Ngân Hàng (VD: MB, VCB...)">
+            <input type="text" id="accNumber" placeholder="Số Tài Khoản">
+            <button class="btn" onclick="window.goToWelcome()">Tiếp tục ▶</button>
+        </div>
+        
+        <div id="screen-welcome" class="screen">
+            <h2 id="welcomeText"></h2>
+            <img src="${_IMGS.welcome}" class="meme-img" alt="Welcome">
+            <p>Hên xui nha người đẹp đừng khủng bố facebook tui!</p>
+            <button class="btn" onclick="window.nextScreen('screen-welcome', 'screen-wish')">Tiếp tục ▶</button>
+        </div>
+
+        <div id="screen-wish" class="screen">
+            <h2>Gửi lời chúc Tết</h2>
+            <p>Chúc gì cho anh Hẹo đẹp troai đi:</p>
+            <textarea id="userWish" rows="5" placeholder="Chúc anh Khéc Hẹo năm mới..."></textarea>
+            <button class="btn" onclick="window.goToQuestion()">Gửi lời & Tiếp tục ▶</button>
+        </div>
+        
+        <div id="screen-question" class="screen">
+            <h2>Câu hỏi quan trọng</h2>
+            <img src="${_IMGS.question}" class="meme-img" alt="Question">
+            <p style="font-size: 19px; margin-bottom: 30px; font-weight: bold;">"Anh Khéc Hẹo có đẹp zai không?"</p>
+            <div class="trick-container">
+                <button class="btn" id="btnYes" onclick="window.handleYes()">Đẹp trai 😍</button>
+                <button class="btn" id="btnNo">Đéo 🤮</button>
+            </div>
+        </div>
+
+        <div id="screen-game" class="screen">
+            <h2>Chọn Túi Lộc May Mắn</h2>
+            <p>Cả 5 túi đều có tiền. Chọn 1 cái đi!</p>
+            <div class="box-grid" id="boxContainer"></div>
+        </div>
+        
+        <div id="screen-result" class="screen">
+            <h1>🎉 CHÚC MỪNG 🎉</h1>
+            <p>Người đẹp <b id="winnerName" style="color: #c62828;">...</b> đã trúng:</p>
+            <img id="moneyImage" src="" alt="Tiền thưởng" class="money-display" style="display:none;">
+            <div style="margin-top:15px; border-top: 1px dashed #ccc; padding-top:10px;">
+                <p style="font-size: 14px; font-weight:bold; color: #555;">Thái độ của Anh Hẹo:</p>
+                <img id="reactionImage" src="" alt="Biểu cảm" class="reaction-img">
+            </div>
+            <p style="margin-top:10px; font-size: 15px; color: #555;">
+                Chụp màn hình lại gửi cho <b>Khéc Hẹo</b> để nhận tiền nhé! <br> (STK của bạn đã được ghi lại)
+            </p>
+        </div>
+    </div>
+
+    <!-- MODALS -->
+    <div id="modal-instruct" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="window.closeModal('modal-instruct')">&times;</span>
+            <h2 style="color: #d32f2f;">LUẬT CHƠI</h2>
+            <p style="text-align: left; font-size: 16px; line-height: 1.6;">
+                Trong 5 túi lộc này sẽ có ngẫu nhiên từ: <br>
+                <b style="color: #d32f2f; font-size: 20px;">5.000 VNĐ - 100.000 VNĐ</b><br><br>
+                Người đẹp chỉ cần nhấp vào là có xiền.
+            </p>
+        </div>
+    </div>
+    <div id="modal-confirm" class="modal">
+        <div class="modal-content">
+            <h3>Người đẹp chắc chưa?</h3>
+            <p>Hạ thủ bất hoàn...</p>
+            <div style="margin-top: 20px;">
+                <button class="btn" style="background: #999; border:none" onclick="window.closeModal('modal-confirm')">Chưa</button>
+                <button class="btn" onclick="window.openBox()">Rồi chốt đơn!</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ADMIN PANEL -->
+    <div id="admin-panel">
+        <div class="admin-header">
+            <h2 style="margin:0; font-size:20px;">QUẢN LÝ (ONLINE)</h2>
+            <button class="close-admin" onclick="window.closeAdmin()">Đóng X</button>
+        </div>
+        
+        <div style="display:flex; justify-content: space-between; align-items:center; margin-bottom:15px;">
+            <div id="admin-status" style="color:#555; font-size:14px;">Đang tải...</div>
+            <button class="delete-btn" onclick="window.wipeAllData()">🗑 Xóa Sạch Data</button>
+        </div>
+
+        <div id="admin-list"></div>
+    </div>
+
+    <div id="admin-trigger" ondblclick="window.showAdminData()"></div>
+    `;
+    document.body.innerHTML = _html;
+
+    window.showScreen = function(id) {
+        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+    }
+    window.nextScreen = function(curr, next) { window.showScreen(next); }
+
+    window.goToWelcome = function() {
+        var n = document.getElementById('userName').value.trim();
+        var b = document.getElementById('bankName').value.trim();
+        var a = document.getElementById('accNumber').value.trim();
+        if (!n || !b || !a) { alert("Vui lòng nhập đủ thông tin để còn chuyển khoản chứ!"); return; }
+        _gS.name = n; _gS.bank = b; _gS.account = a;
+        document.getElementById('welcomeText').innerText = `Chào mừng ${n} đến với Hộp Quà Bí Ẩn của Khéc Hẹo!`;
+        window.showScreen('screen-welcome');
+    }
+
+    window.goToQuestion = function() {
+        var w = document.getElementById('userWish').value.trim();
+        if (!w) { alert("Chúc vài câu lấy lộc đi nào!"); return; }
+        _gS.wish = w;
+        window.showScreen('screen-question');
+        setTimeout(initTrickBtn, 500);
+    }
+
+    function initTrickBtn() {
+        var btnNo = document.getElementById('btnNo');
+        var btnYes = document.getElementById('btnYes');
+        var run = function() {
+            if (btnNo.style.position !== 'fixed') {
+                var noWidth = btnNo.offsetWidth;
+                btnYes.style.marginRight = (noWidth + 40) + 'px';
+            }
+            var mx = window.innerWidth - btnNo.offsetWidth - 20;
+            var my = window.innerHeight - btnNo.offsetHeight - 20;
+            var x = Math.random() * mx;
+            var y = Math.random() * my;
+            btnNo.style.position = 'fixed';
+            btnNo.style.left = Math.max(10, x) + 'px';
+            btnNo.style.top = Math.max(10, y) + 'px';
+        };
+        btnNo.onmouseover = run;
+        btnNo.ontouchstart = function(e){ e.preventDefault(); run(); }
+    }
+
+    // --- TẠO HỘP QUÀ BẰNG ẢNH MỚI ---
+    window.handleYes = function() {
+        document.getElementById('modal-instruct').style.display = 'flex';
+        var c = document.getElementById('boxContainer'); c.innerHTML = '';
+        for (var i = 0; i < 5; i++) {
+            var b = document.createElement('div'); b.className = 'gift-box';
+            // Thay thế nội dung chữ bằng thẻ img
+            b.innerHTML = `<img src="${_IMGS.box}" alt="Box">`;
+            b.onclick = function(){ window.confirmBox() };
+            c.appendChild(b);
+        }
+    }
+
+    window.closeModal = function(id) {
+        document.getElementById(id).style.display = 'none';
+        if (id === 'modal-instruct') window.showScreen('screen-game');
+    }
+    window.confirmBox = function() { document.getElementById('modal-confirm').style.display = 'flex'; }
+
+    // --- LOGIC TỈ LỆ VÀNG ---
+    window.openBox = function() {
+        window.closeModal('modal-confirm');
+        
+        var rand = Math.random() * 100;
+        var p = 0;
+
+        if (rand < 30) { 
+            p = 5000; 
+        } else if (rand < 50) {
+            p = 10000; 
+        } else if (rand < 80) {
+            p = 20000; 
+        } else if (rand < 90) {
+            p = 50000; 
+        } else {
+            p = 100000; 
+        }
+
+        _gS.prize = p;
+        var moneyUrl = "";
+        var reactUrl = "";
+        switch(p) {
+            case 5000:   moneyUrl = _IMGS.p5k; reactUrl = _IMGS.r5k; break; 
+            case 10000:  moneyUrl = _IMGS.p10k; reactUrl = _IMGS.r10k; break; 
+            case 20000:  moneyUrl = _IMGS.p20k; reactUrl = _IMGS.r20k; break; 
+            case 50000:  moneyUrl = _IMGS.p50k; reactUrl = _IMGS.r50k; break; 
+            case 100000: moneyUrl = _IMGS.p100k; reactUrl = _IMGS.r100k; break; 
+        }
+        document.getElementById('winnerName').innerText = _gS.name;
+        var moneyImg = document.getElementById('moneyImage');
+        var reactImg = document.getElementById('reactionImage');
+        moneyImg.src = moneyUrl;
+        reactImg.src = reactUrl;
+        moneyImg.style.display = 'block';
+
+        saveDataToSheet();
+        window.showScreen('screen-result');
+        fireConfetti();
+    }
+
+    // --- HIỆU ỨNG PHÁO GIẤY LIÊN TỤC ---
+    function fireConfetti() {
+        setInterval(function() {
+            confetti({ particleCount: 50, angle: 60, spread: 55, origin: { x: 0 }, zIndex: 999 });
+            confetti({ particleCount: 50, angle: 120, spread: 55, origin: { x: 1 }, zIndex: 999 });
+        }, 1000); 
+    }
+
+    function saveDataToSheet() {
+        if(_API_URL.indexOf("DÁN_LINK") !== -1) return;
+        var data = {
+            name: _gS.name,
+            bank: _gS.bank,
+            account: _gS.account,
+            wish: _gS.wish,
+            prize: _gS.prize,
+            date: new Date().toLocaleString()
+        };
+        fetch(_API_URL, {
+            method: 'POST',
+            headers: {'Accept': 'application/json','Content-Type': 'application/json'},
+            body: JSON.stringify({data: data})
+        }).then(r=>console.log("Saved"));
+    }
+
+    window.showAdminData = function() {
+        var tk = prompt("Nhập Tài Khoản Admin:");
+        if (tk !== 'maihau009') return alert("Sai tài khoản rồi cưng!");
+        var mk = prompt("Nhập Mật Khẩu:");
+        if (mk !== 'maihau008') return alert("Sai mật khẩu rồi cưng!");
+        
+        document.getElementById('admin-panel').style.display = 'block';
+        window.loadAdminDataFromCloud();
+    }
+
+    // --- HÀM SAO CHÉP ---
+    window.copyToClipboard = function(text) {
+        navigator.clipboard.writeText(text).then(function() {
+            alert('Đã sao chép: ' + text);
+        }, function(err) {
+            alert('Lỗi sao chép: ' + err);
+        });
+    }
+
+    window.loadAdminDataFromCloud = function() {
+        var list = document.getElementById('admin-list');
+        var status = document.getElementById('admin-status');
+        list.innerHTML = "";
+        status.innerText = "Đang kết nối...";
+        
+        if(_API_URL.indexOf("DÁN_LINK") !== -1) {
+            status.innerText = "Chưa cấu hình API!";
+            return;
+        }
+
+        fetch(_API_URL)
+        .then(response => response.json())
+        .then(data => {
+            status.innerText = "Tổng số: " + data.length;
+            data.reverse().forEach(function(item, idx) {
+                var div = document.createElement('div');
+                div.className = 'data-item';
+                // HTML hiển thị thông tin Admin dễ nhìn + Nút Copy
+                div.innerHTML = `
+                    <div class="data-row" style="border-bottom:1px solid #eee; padding-bottom:5px; margin-bottom:5px;">
+                        <strong>${idx + 1}. ${item.name}</strong> <span style="font-size:12px; color:#888">(${item.date})</span>
+                    </div>
+                    <div class="data-row">
+                        🏦 ${item.bank} - <b style="color:#000; font-size:16px;">${item.account}</b>
+                        <button class="copy-btn" onclick="window.copyToClipboard('${item.account}')">COPY</button>
+                    </div>
+                    <div class="data-row">
+                        💰 Trúng: <span style="color:red; font-weight:bold; font-size:16px;">${new Intl.NumberFormat('vi-VN').format(item.prize)} VNĐ</span>
+                    </div>
+                    <div class="data-row" style="background:#f9f9f9; padding:5px; border-radius:5px; margin-top:5px; font-style:italic; color:#555;">
+                        💌 "${item.wish}"
+                    </div>
+                `;
+                list.appendChild(div);
+            });
+        })
+        .catch(err => { status.innerText = "Lỗi tải dữ liệu."; });
+    }
+
+    window.wipeAllData = function() {
+        if(!confirm("CẢNH BÁO: Hành động này sẽ XÓA SẠCH dữ liệu. Chắc chưa?")) return;
+        var status = document.getElementById('admin-status');
+        status.innerText = "Đang xóa dữ liệu...";
+        
+        var p = [5000, 10000, 20000, 50000, 100000];
+        var requests = p.map(price => 
+            fetch(`${_API_URL}/prize/${price}`, { method: 'DELETE' })
+        );
+
+        Promise.all(requests)
+        .then(() => {
+            alert("Đã xóa sạch sẽ!");
+            window.loadAdminDataFromCloud();
+        })
+        .catch(err => {
+            alert("Lỗi khi xóa. Thử lại sau.");
+            status.innerText = "Lỗi.";
+        });
+    }
+
+    window.closeAdmin = function() {
+        document.getElementById('admin-panel').style.display = 'none';
+    }
+
+})();
+</script>
+</body>
+</html>
